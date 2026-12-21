@@ -1,0 +1,470 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — MerchandBlock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --mb-navy: #08244B;
+            --mb-navy-hover: #0D3268;
+            --mb-orange: #F26722;
+            --mb-orange-hover: #D95514;
+            --bg-page: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --emerald: #059669;
+            --rose: #E11D48;
+            --radius: 12px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .brand-name {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 19px;
+            text-decoration: none;
+            color: var(--mb-navy);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(8, 36, 75, 0.18);
+        }
+
+        .brand-mark svg { width: 100%; height: 100%; display: block; }
+
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--mb-navy); }
+
+        .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--mb-orange);
+            color: #FFFFFF;
+            border-color: var(--mb-orange);
+        }
+        .btn-primary:hover {
+            background: var(--mb-orange-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: var(--bg-white);
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+        .btn-ghost:hover { background: var(--bg-subtle); }
+
+        .page-hero {
+            padding: 56px 0 36px;
+            text-align: center;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--mb-navy);
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            color: var(--text-body);
+            max-width: 580px;
+            margin: 0 auto;
+            font-size: 15.5px;
+        }
+
+        .page-content { flex: 1; padding: 48px 24px 72px; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .info-panel {
+            background: var(--mb-navy);
+            color: #FFFFFF;
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .info-panel h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .info-panel p {
+            color: #CBD5E1;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .info-block {
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .info-block strong {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94A3B8;
+            margin-bottom: 4px;
+        }
+
+        .info-block span, .info-block a {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .info-block a:hover { color: #FDBA74; }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .mb-3 { margin-bottom: 18px; }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--mb-navy);
+            box-shadow: 0 0 0 3px rgba(8, 36, 75, 0.08);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(5, 150, 105, 0.08);
+            border: 1px solid rgba(5, 150, 105, 0.25);
+            color: var(--emerald);
+        }
+
+        .alert-danger {
+            background: rgba(225, 29, 72, 0.08);
+            border: 1px solid rgba(225, 29, 72, 0.25);
+            color: var(--rose);
+        }
+
+        footer {
+            background: var(--bg-white);
+            border-top: 1px solid var(--border);
+            padding: 48px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            margin-top: 10px;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13.5px;
+            padding: 4px 0;
+            font-weight: 500;
+        }
+
+        .footer-col a:hover { color: var(--mb-navy); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .legal-links { display: flex; gap: 18px; }
+        .legal-links a { color: var(--text-muted); text-decoration: none; }
+        .legal-links a:hover { color: var(--mb-navy); }
+
+        @media (max-width: 780px) {
+            .nav-links { display: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <header>
+        <div class="wrap nav">
+            <a href="{% url 'landing' %}" class="brand">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="120" height="120" rx="22" fill="#08244B"/>
+                        <path d="M26 92V32H43L60 58L77 32H91L94 35V92H77V57L60 82L43 57V92H26Z" fill="#FFFFFF"/>
+                        <polygon points="79,22 100,22 100,43" fill="#F26722"/>
+                    </svg>
+                </span>
+                <span class="brand-name">MerchandBlock</span>
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'landing' %}#features">Fonctionnalités</a>
+                <a href="{% url 'pricing' %}">Tarifs</a>
+                <a href="{% url 'help_center' %}">Centre d'aide</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+            <div class="nav-cta">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary">Tableau de bord</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-ghost">Se connecter</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Créer un compte</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="wrap">
+            <h1>Contacter l'équipe MerchandBlock</h1>
+            <p>Une question commerciale, technique ou relative à votre abonnement ? Envoyez-nous un message.</p>
+        </div>
+    </section>
+
+    <div class="wrap page-content">
+        <div class="contact-grid">
+            <div class="info-panel">
+                <h3>Informations de contact</h3>
+                <p>Notre équipe accompagne les entreprises dans le déploiement de leur gestion de stock et de leur facturation terrain.</p>
+
+                <div class="info-block">
+                    <strong>Email support</strong>
+                    {% if support_email %}
+                        <a href="mailto:{{ support_email }}">{{ support_email }}</a>
+                    {% else %}
+                        <span>Via le formulaire ci-contre</span>
+                    {% endif %}
+                </div>
+
+                <div class="info-block">
+                    <strong>Délai de réponse habituel</strong>
+                    <span>Sous 24 à 48 heures ouvrées</span>
+                </div>
+
+                <div class="info-block">
+                    <strong>Documentation rapide</strong>
+                    <a href="{% url 'help_center' %}">Consulter le Centre d'aide &rarr;</a>
+                </div>
+            </div>
+
+            <div class="card">
+                {% if sent %}
+                    <div class="alert alert-success">Votre message a bien été envoyé. Notre équipe vous répondra dans les meilleurs délais.</div>
+                {% endif %}
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Nom complet *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Adresse email professionnelle *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="subject">Objet de la demande</label>
+                        <input type="text" class="form-control" id="subject" name="subject">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="message">Message *</label>
+                        <textarea class="form-control" id="message" name="message" required></textarea>
+                    </div>
+                    <div class="mb-3" style="text-align:center;">
+                        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-language="fr"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="{% url 'landing' %}" class="brand">
+                        <span class="brand-mark">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="120" height="120" rx="22" fill="#08244B"/>
+                                <path d="M26 92V32H43L60 58L77 32H91L94 35V92H77V57L60 82L43 57V92H26Z" fill="#FFFFFF"/>
+                                <polygon points="79,22 100,22 100,43" fill="#F26722"/>
+                            </svg>
+                        </span>
+                        <span class="brand-name">MerchandBlock</span>
+                    </a>
+                    <p>Plateforme B2B de gestion des stocks, flottes vendeurs et facturation professionnelle.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Plateforme</h4>
+                    <a href="{% url 'landing' %}#features">Fonctionnalités</a>
+                    <a href="{% url 'pricing' %}">Tarifs &amp; Plans</a>
+                    <a href="{% url 'register' %}">Créer un compte</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Accès</h4>
+                    <a href="{% url 'login' %}">Connexion entreprise</a>
+                    <a href="{% url 'vendor_login' %}">Connexion vendeur</a>
+                    <a href="{% url 'register' %}">Inscription</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Ressources</h4>
+                    <a href="{% url 'help_center' %}">Centre d'aide</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                    <a href="{% url 'service_status' %}">État du service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; {% now "Y" %} MerchandBlock. Tous droits réservés.</span>
+                <div class="legal-links">
+                    <a href="{% url 'terms_of_service' %}">Conditions d'utilisation</a>
+                    <a href="{% url 'privacy_policy' %}">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

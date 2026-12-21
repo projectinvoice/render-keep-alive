@@ -1,0 +1,747 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte entreprise — MerchandBlock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --mb-navy: #08244B;
+            --mb-navy-hover: #0D3268;
+            --mb-orange: #F26722;
+            --mb-orange-hover: #D95514;
+            --bg-page: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --emerald: #059669;
+            --rose: #E11D48;
+            --radius: 14px;
+            --radius-sm: 9px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .top-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            transition: color 0.15s ease;
+        }
+
+        .top-back:hover {
+            color: var(--mb-navy);
+        }
+
+        .register-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 12px 32px rgba(8, 36, 75, 0.07);
+            padding: 36px 36px 32px;
+            width: 100%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(8, 36, 75, 0.18);
+        }
+
+        .logo-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .logo-section h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--mb-navy);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-section p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .progress-wrap {
+            margin-bottom: 24px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-meta .step-counter {
+            color: var(--mb-navy);
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33%;
+            background: var(--mb-orange);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .step-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .optional-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            vertical-align: middle;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 12.5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 13px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-family: inherit;
+            color: var(--text-primary);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--mb-navy);
+            box-shadow: 0 0 0 3px rgba(8, 36, 75, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 76px;
+        }
+
+        .required {
+            color: var(--rose);
+        }
+
+        .logo-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-preview {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            overflow: hidden;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-primary,
+        .btn-ghost,
+        .btn-skip {
+            padding: 11px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--mb-navy);
+            color: #FFFFFF;
+            border-color: var(--mb-navy);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--mb-navy-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-ghost {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-color: var(--border-strong);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-skip {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        .btn-skip:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .login-link {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: var(--mb-orange);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message,
+        .step-error {
+            padding: 11px 14px;
+            margin-top: 12px;
+            border-radius: var(--radius-sm);
+            display: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: rgba(5, 150, 105, 0.08);
+            color: var(--emerald);
+            border: 1px solid rgba(5, 150, 105, 0.25);
+        }
+
+        .message.error,
+        .step-error {
+            background: rgba(225, 29, 72, 0.08);
+            color: var(--rose);
+            border: 1px solid rgba(225, 29, 72, 0.25);
+        }
+
+        .message.show,
+        .step-error.show {
+            display: block;
+        }
+
+        .plan-choice-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .plan-choice {
+            display: block;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .plan-choice input[type="radio"] {
+            display: none;
+        }
+
+        .plan-choice-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: var(--bg-subtle);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
+        }
+
+        .plan-choice input[type="radio"]:checked + .plan-choice-card {
+            border-color: var(--mb-navy);
+            background: rgba(8, 36, 75, 0.04);
+            box-shadow: 0 0 0 2px rgba(8, 36, 75, 0.08);
+        }
+
+        .plan-choice-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-choice-badge {
+            background: rgba(242, 103, 34, 0.14);
+            color: var(--mb-orange);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .plan-choice-price {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--mb-navy);
+        }
+
+        .plan-choice-period {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @media (max-width: 520px) {
+            .register-container { padding: 26px 20px; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <div class="auth-shell">
+        <a href="{% url 'landing' %}" class="top-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Retour à l'accueil MerchandBlock
+        </a>
+
+        <div class="register-container">
+            <div class="logo-section">
+                <div class="logo-badge">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="120" height="120" rx="22" fill="#08244B"/>
+                        <path d="M26 92V32H43L60 58L77 32H91L94 35V92H77V57L60 82L43 57V92H26Z" fill="#FFFFFF"/>
+                        <polygon points="79,22 100,22 100,43" fill="#F26722"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Créer votre espace MerchandBlock</h1>
+                    <p>Configurez votre entreprise en 3 étapes rapides</p>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span class="step-counter" id="stepCounter">Étape 1 sur 3</span>
+                    <span id="stepPercent">33%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <form id="registerForm" method="POST" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                <div>
+                    <!-- Étape 1 : Identifiants & Entreprise -->
+                    <div class="step active" data-step-id="password">
+                        <div class="step-title">1. Informations du compte administrateur</div>
+                        <div class="step-hint">Renseignez la raison sociale de votre entreprise et vos identifiants de connexion.</div>
+
+                        <div class="form-group">
+                            <label for="company_name">Nom de l'entreprise <span class="required">*</span></label>
+                            <input type="text" id="company_name" name="company_name" required placeholder="Ex : Atlas Distribution SARL" autofocus>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Adresse email professionnelle <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="contact@entreprise.com">
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="password">Mot de passe <span class="required">*</span></label>
+                                <input type="password" id="password" name="password" required placeholder="8 caractères min.">
+                            </div>
+                            <div class="form-group">
+                                <label for="password_confirm">Confirmation <span class="required">*</span></label>
+                                <input type="password" id="password_confirm" name="password_confirm" required placeholder="Répétez le mot de passe">
+                            </div>
+                        </div>
+                        <div class="step-error" id="passwordError">Les mots de passe ne correspondent pas.</div>
+                    </div>
+
+                    <!-- Étape 2 : Coordonnées, Devise & Logo (optionnel) -->
+                    <div class="step" data-step-id="details">
+                        <div class="step-title">2. Paramètres commerciaux &amp; coordonnées <span class="optional-badge">Modifiable plus tard</span></div>
+                        <div class="step-hint">Ces informations seront utilisées par défaut sur vos factures PDF.</div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="default_currency">Devise principale</label>
+                                <select id="default_currency" name="default_currency">
+                                    <option value="XOF" selected>Franc CFA (FCFA)</option>
+                                    <option value="EUR">Euro (€)</option>
+                                    <option value="USD">Dollar US ($)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone professionnel</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Ex : +221 77 000 00 00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logo">Logo de l'entreprise (optionnel)</label>
+                            <div class="logo-upload-row">
+                                <div id="logoPreview" class="logo-preview">Logo</div>
+                                <input type="file" id="logo" name="logo" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Adresse du siège ou dépôt</label>
+                            <textarea id="address" name="address" placeholder="Adresse complète figurant sur vos factures"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3 : Plan d'abonnement -->
+                    <div class="step" data-step-id="subscription_plan">
+                        <div class="step-title">3. Sélectionnez votre formule</div>
+                        <div class="step-hint">7 jours d'essai gratuit inclus sur toutes les formules.</div>
+
+                        <div class="form-group plan-choice-group">
+                            {% for offer in plan_offers %}
+                            <label class="plan-choice">
+                                <input type="radio" name="subscription_plan" value="{{ offer.code }}"{% if forloop.first %} checked{% endif %}>
+                                <span class="plan-choice-card">
+                                    <div>
+                                        <span class="plan-choice-title">{{ offer.label }}{% if offer.savings %} <span class="plan-choice-badge">Économie</span>{% endif %}</span>
+                                        <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">{{ offer.plan.agents_text }}</div>
+                                    </div>
+                                    <span class="plan-choice-price">{{ offer.price|space_thousands }} FCFA<span class="plan-choice-period">/{% if offer.period == 'annual' %}an{% else %}mois{% endif %}</span></span>
+                                </span>
+                            </label>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group" style="margin-top:16px;">
+                            <label for="promo_code">Code promotionnel <span class="optional-badge">Optionnel</span></label>
+                            <input type="text" id="promo_code" name="promo_code" placeholder="Ex : A3F9-K2QZ">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="captchaBox" style="display:none; margin: 16px 0; text-align:center;">
+                    <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-language="fr"></div>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <div class="nav-row" id="navRow">
+                    <button type="button" class="btn-ghost" id="backBtn" style="display:none;">&larr; Précédent</button>
+                    <button type="button" class="btn-skip" id="skipBtn" style="display:none;">Passer</button>
+                    <button type="button" class="btn-primary" id="nextBtn">Continuer &rarr;</button>
+                    <button type="submit" class="btn-primary" id="submitBtn" style="display:none; background: var(--mb-orange); border-color: var(--mb-orange);">Créer mon compte</button>
+                </div>
+
+                <div class="login-link">
+                    Vous avez déjà un compte ? <a href="{% url 'login' %}">Se connecter</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const steps = Array.from(document.querySelectorAll('.step'));
+        const optionalStepIds = ['details'];
+        const messageDiv = document.getElementById('message');
+
+        const backBtn = document.getElementById('backBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const stepCounter = document.getElementById('stepCounter');
+        const stepPercent = document.getElementById('stepPercent');
+        const progressFill = document.getElementById('progressFill');
+        const passwordError = document.getElementById('passwordError');
+
+        let currentStep = 0;
+
+        function updateUI() {
+            steps.forEach((step, i) => step.classList.toggle('active', i === currentStep));
+
+            const total = steps.length;
+            stepCounter.textContent = `Étape ${currentStep + 1} sur ${total}`;
+            const pct = Math.round(((currentStep + 1) / total) * 100);
+            stepPercent.textContent = pct + '%';
+            progressFill.style.width = pct + '%';
+
+            backBtn.style.display = currentStep === 0 ? 'none' : 'inline-flex';
+
+            const isOptional = optionalStepIds.includes(steps[currentStep].dataset.stepId);
+            const isLastStep = currentStep === total - 1;
+
+            skipBtn.style.display = isOptional && !isLastStep ? 'inline-flex' : 'none';
+
+            document.getElementById('captchaBox').style.display = isLastStep ? 'block' : 'none';
+
+            if (isLastStep) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-flex';
+                submitBtn.textContent = 'Créer mon compte';
+            } else {
+                nextBtn.style.display = 'inline-flex';
+                submitBtn.style.display = 'none';
+                nextBtn.textContent = 'Continuer →';
+            }
+
+            passwordError.classList.remove('show');
+            messageDiv.classList.remove('show');
+        }
+
+        function validateCurrentStep() {
+            const step = steps[currentStep];
+            const requiredInputs = step.querySelectorAll('input[required], select[required]');
+            for (const input of requiredInputs) {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    return false;
+                }
+            }
+            if (step.dataset.stepId === 'password') {
+                const pwd = document.getElementById('password').value;
+                const confirm = document.getElementById('password_confirm').value;
+                if (pwd !== confirm) {
+                    passwordError.classList.add('show');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function goNext() {
+            if (!validateCurrentStep()) return;
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function goSkip() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function goBack() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        nextBtn.addEventListener('click', goNext);
+        skipBtn.addEventListener('click', goSkip);
+        backBtn.addEventListener('click', goBack);
+
+        document.getElementById('logo').addEventListener('change', function() {
+            const file = this.files[0];
+            const preview = document.getElementById('logoPreview');
+            if (!file) {
+                preview.textContent = 'Logo';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                preview.innerHTML = `<img src="${e.target.result}" alt="Aperçu du logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        form.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && steps[currentStep] !== steps[steps.length - 1]) {
+                e.preventDefault();
+                goNext();
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!validateCurrentStep()) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Création en cours...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('{% url "register" %}', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+
+                messageDiv.classList.remove('success', 'error');
+                messageDiv.textContent = data.message || data.error;
+                messageDiv.classList.add(data.success ? 'success' : 'error');
+                messageDiv.classList.add('show');
+
+                if (data.success) {
+                    setTimeout(() => {
+                        window.location.href = '{% url "login" %}';
+                    }, 3000);
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Créer mon compte';
+                    if (window.turnstile) turnstile.reset();
+                }
+            } catch (error) {
+                messageDiv.classList.remove('success');
+                messageDiv.classList.add('error', 'show');
+                messageDiv.textContent = "Erreur lors de l'inscription. Veuillez réessayer.";
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Créer mon compte';
+                if (window.turnstile) turnstile.reset();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
